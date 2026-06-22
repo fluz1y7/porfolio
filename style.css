@@ -1,0 +1,328 @@
+/* ==========================================================================
+   1. ОБЩИЕ СТИЛИ И ПЕРЕМЕННЫЕ
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #6d6d6d;
+    --text-color: #1a1a1a;
+    --accent-color: #ffffff;
+    --white: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Playfair Display', 'Georgia', serif; /* Изящный шрифт для стиля журнала */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 0;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   2. СТРАНИЦА 1: ГЛАВНЫЙ ЭКРАН (HERO)
+   ========================================================================== */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: var(--bg-color);
+    padding: 20px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-image-container {
+    width: 280px;
+    height: 350px;
+    background-color: #e0e0e0; /* Заглушка, если нет фото */
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.hero-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-subtitle {
+    font-size: 2rem;
+    letter-spacing: 6px;
+    color: var(--text-color);
+    font-weight: 300;
+    border-bottom: 1px solid var(--text-color);
+    padding-bottom: 5px;
+}
+
+/* ==========================================================================
+   3. СТРАНИЦА 2: О СЕБЕ И НАВЫКИ (ABOUT, EXPERIENCE, SKILLS)
+   ========================================================================== */
+.info-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 100px;
+}
+
+/* Меняем местами картинку и текст в каждом втором блоке для шахматного порядка */
+.info-block:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.block-text {
+    flex: 1;
+}
+
+.block-text h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    font-weight: 400;
+    position: relative;
+}
+
+.block-text p {
+    font-family: 'Arial', sans-serif; /* Более читаемый шрифт для контента */
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.block-image {
+    flex: 1;
+    max-width: 450px;
+    height: 300px;
+    background-color: #e0e0e0;
+}
+
+.block-image img {
+    width: 100%;
+    height: 100%;
+}
+
+/* Список навыков */
+.skills-list {
+    list-style: none;
+}
+
+.skills-list li {
+    font-family: 'Arial', sans-serif;
+    font-size: 1.1rem;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   4. СТРАНИЦА 3: МОИ ПРОЕКТЫ (PORTFOLIO)
+   ========================================================================== */
+.portfolio-section {
+    background-color: var(--white);
+}
+
+.slogan-container {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.slogan-text {
+    font-size: 4rem;
+    line-height: 1.2;
+    font-weight: 300;
+    letter-spacing: 3px;
+}
+
+.slogan-text em {
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+}
+
+.portfolio-block {
+    margin-bottom: 80px;
+}
+
+.portfolio-block h3 {
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    color: var(--accent-color);
+}
+
+/* Крупная сетка проектов (3 в ряд) */
+.projects-grid-large {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.project-card {
+    background-color: var(--bg-color);
+    padding: 15px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.05);
+}
+
+.project-card img {
+    height: 250px;
+    margin-bottom: 15px;
+    background-color: #e0e0e0;
+}
+
+.project-card h4 {
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+/* Мелкая сетка (4 в ряд) */
+.projects-grid-small {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.project-card-small {
+    height: 150px;
+    background-color: #e0e0e0;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.project-card-small:hover {
+    filter: grayscale(100%);
+}
+
+.project-card-small img {
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   5. СТРАНИЦА 4: КОНТАКТЫ (FOOTER)
+   ========================================================================== */
+.footer-section {
+    background-color: var(--bg-color);
+}
+
+.footer-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.footer-text {
+    flex: 1;
+}
+
+.footer-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.footer-text p {
+    font-family: 'Arial', sans-serif;
+    margin-bottom: 40px;
+    color: #ffffff;
+}
+
+.contacts-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-item {
+    font-family: 'Arial', sans-serif;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    width: fit-content;
+    transition: var(--transition);
+}
+
+.contact-item:hover {
+    letter-spacing: 1px;
+    color: var(--accent-color);
+}
+
+.footer-image {
+    flex: 1;
+    max-width: 400px;
+    height: 450px;
+    background-color: #e0e0e0;
+}
+
+.footer-image img {
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   6. АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ
+   ========================================================================== */
+@media (max-width: 768px) {
+    .info-block, .info-block:nth-child(even), .footer-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .projects-grid-large {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-grid-small {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-title {
+        font-size: 2.3rem;
+    }
+
+    .slogan-text {
+        font-size: 2.5rem;
+    }
+    
+    .skills-list {
+        text-align: left;
+        display: inline-block;
+    }
+}
